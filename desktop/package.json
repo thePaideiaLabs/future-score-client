@@ -1,0 +1,100 @@
+{
+  "name": "futurescore-desktop",
+  "productName": "未来乐谱",
+  "version": "1.0.0",
+  "description": "未来乐谱（futurescoremusic.com）桌面客户端",
+  "author": {
+    "name": "Future Score",
+    "email": "service@futurescoremusic.com"
+  },
+  "homepage": "https://futurescoremusic.com",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist:mac": "electron-builder --mac dmg",
+    "dist:win": "electron-builder --win nsis --x64",
+    "dist:linux": "electron-builder --linux AppImage deb",
+    "dist:all": "electron-builder --mac dmg --win nsis --linux AppImage deb"
+  },
+  "devDependencies": {
+    "electron": "^31.7.7",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.futurescore.desktop",
+    "productName": "未来乐谱",
+    "copyright": "Copyright © 2026 Future Score",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "**/*",
+      "!release/**",
+      "!node_modules/**",
+      "!*.md"
+    ],
+    "mac": {
+      "category": "public.app-category.education",
+      "icon": "icon.icns",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ],
+      "darkModeSupport": true,
+      "identity": null,
+      "hardenedRuntime": false,
+      "gatekeeperAssess": false
+    },
+    "win": {
+      "icon": "icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "未来乐谱",
+      "artifactName": "未来乐谱-${version}-Windows-${arch}.${ext}"
+    },
+    "linux": {
+      "icon": "icon.png",
+      "category": "Education",
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "artifactName": "future-score-${version}-Linux-${arch}.${ext}"
+    },
+    "dmg": {
+      "title": "未来乐谱",
+      "artifactName": "未来乐谱-${version}-macOS-${arch}.${ext}",
+      "contents": [
+        {
+          "x": 140,
+          "y": 200
+        },
+        {
+          "x": 400,
+          "y": 200,
+          "type": "link",
+          "path": "/Applications"
+        }
+      ]
+    }
+  }
+}
